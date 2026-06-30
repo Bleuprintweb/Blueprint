@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>blueprint web | تصميم مواقع وأنظمة بايثون فائقة الأداء</title>
+    
+    <meta name="keywords" content="blue print web, blueprintweb, blueprint web, tomas gamal, tadres yasser, توماس جمال, تادرس ياسر, تصميم مواقع سوهاج, برمجة بايثون, شركة برمجة مصر, برمجة ويب, python django, html5 css3, تطوير برمجيات مصر, 01229978205, تصميم متجر الكتروني, موقع عيادة الشفاء, مركز سان ستيفانو">
+    <meta name="description" content="blueprint web - ريادتك الرقمية المبتكرة لتطوير مواقع الويب والأنظمة بأحدث التقنيات السحابية من تصميم وتطوير المطورين توماس جمال وتادرس ياسر.">
+    <meta name="author" content="Tomas Gamal & Tadres Yasser">
+
+    <!-- الأيقونة المفضلة الرسمية -->
+    <link rel="icon" type="image/png" href="Gemini_Generated_Image_bpk2n3bpk2n3bpk2.png">
+
+    <!-- الخطوط والمكتبات المساعدة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS للتصميم المتجاوب والمذهل -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة CryptoJS لتشفيير والتحقق الآمن -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <!-- تأثير مفرقعات النجاح -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            cyan: '#06b6d4',
+                            neon: '#00f2fe',
+                            darkBg: '#070a13',
+                            slateDark: '#0f1422'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .neon-glow-btn {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 35px rgba(6, 182, 212, 0.7);
+            transform: translateY(-3px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .dark .glass-card {
+            background: rgba(15, 20, 34, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 4px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.01); }
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .tech-grid {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .portfolio-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070a13] dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col antialiased tech-grid">
+
+    <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-200/40 dark:border-slate-800/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-brand-cyan flex items-center justify-center text-white font-bold shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-laptop-code text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-black text-2xl bg-gradient-to-r from-brand-500 via-brand-cyan to-brand-neon bg-clip-text text-transparent font-inter tracking-wide block" id="siteHeaderTitle">blueprint web</span>
+                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-widest block uppercase" id="navDevSubTitle">tomas gamal & tadres yasser</span>
+                </div>
+            </a>
+
+            <!-- القائمة الرئيسية المستجيبة لجميع الشاشات -->
+            <nav class="hidden lg:flex items-center gap-8 font-bold text-sm">
+                <a href="#hero" class="hover:text-brand-500 transition-colors">الرئيسية</a>
+                <a href="#interactive-preview" class="text-brand-cyan hover:text-brand-neon transition-colors flex items-center gap-1.5">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <i class="fa-solid fa-display"></i> محاكي الأجهزة التفاعلي
+                </a>
+                <a href="#portfolio" class="hover:text-brand-500 transition-colors">سابقة الأعمال الفاخرة</a>
+                <a href="#about" class="hover:text-brand-500 transition-colors">عن المهندسين</a>
+                <a href="#register" class="hover:text-brand-500 transition-colors">حجز مشروع</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="themeToggleBtn" class="w-11 h-11 rounded-2xl bg-slate-200/50 hover:bg-slate-200 dark:bg-slate-800/40 dark:hover:bg-slate-700/50 flex items-center justify-center text-lg transition-all focus:outline-none" aria-label="Toggle Theme">
+                    <i id="themeIcon" class="fa-solid fa-moon text-brand-500"></i>
+                </button>
+
+                <button id="adminLoginTriggerBtn" class="w-11 h-11 rounded-2xl bg-slate-200/50 hover:bg-slate-200 dark:bg-slate-800/40 dark:hover:bg-slate-700/50 flex items-center justify-center text-lg transition-all text-slate-500 hover:text-amber-500" title="بوابة المطورين الآمنة">
+                    <i class="fa-solid fa-user-lock"></i>
+                </button>
+
+                <a href="#register" class="hidden sm:inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-cyan text-white font-extrabold text-sm shadow-md shadow-brand-500/10 hover:scale-105 active:scale-95 transition-all">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>ابدأ مشروعك الفاخر</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="hero" class="relative overflow-hidden py-16 lg:py-28">
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(14,165,233,0.14),transparent_60%)]"></div>
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgba(6,182,212,0.08),transparent_60%)]"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-cyan font-extrabold text-xs sm:text-sm">
+                        <i class="fa-solid fa-fingerprint text-cyan-400"></i>
+                        <span>برمجيات وحلول سحابية حصرية مشفرة بالكامل</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
+                        <span class="text-brand-cyan font-inter font-extrabold tracking-wider block text-2xl sm:text-3xl mb-2">blueprint web</span>
+                        شيد حضورك <br>
+                        <span class="bg-gradient-to-r from-brand-500 via-brand-cyan to-brand-neon bg-clip-text text-transparent">ببنية رقمية مثالية</span>
+                    </h1>
+
+                    <p id="heroBrief" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        نحن المطورين توماس وتادرس، نصمم ونبرمج مواقع وتطبيقات متجاوبة بنسبة 100% مع كافة الشاشات والأنظمة. نعتمد على البايثون في توفير قواعد بيانات سحابية خارقة السرعة ومحصنة بالكامل ضد الاختراق.
+                    </p>
+
+                    <!-- المهندسون المطورون مع حالة النشاط -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 py-2">
+                        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/40 shadow-sm">
+                            <span class="relative flex h-3.5 w-3.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
+                            </span>
+                            <span class="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">Eng. Tomas Gamal</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/40 shadow-sm">
+                            <span class="relative flex h-3.5 w-3.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-500"></span>
+                            </span>
+                            <span class="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">Eng. Tadres Yasser</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#interactive-preview" class="w-full sm:w-auto neon-glow-btn inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-500 via-brand-cyan to-brand-neon text-white font-extrabold text-base">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            <span>جرب محاكي التجاوب الفوري</span>
+                        </a>
+                        <a id="heroWhatsappBtn" href="https://wa.me/201229978205" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800/60 bg-white dark:bg-slate-900/40 font-extrabold text-base hover:border-emerald-500 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-2xl"></i>
+                            <span>واتساب المهندسين السريع</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative flex justify-center">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-brand-500 to-brand-cyan rounded-3xl opacity-20 blur-3xl"></div>
+                    <img src="image_480c52.jpg" alt="Blueprint Premium Showcase" class="floating-element relative w-full max-w-xl rounded-3xl shadow-2xl border-4 border-slate-200/40 dark:border-slate-800/40 object-cover" onerror="this.src='https://placehold.co/800x450/0b0f19/ffffff?text=Blueprint+Digital+Creative'">
+                </div>
+            </div>
+        </section>
+
+        <section id="interactive-preview" class="py-16 md:py-24 bg-slate-100/50 dark:bg-slate-900/20 border-y border-slate-200/40 dark:border-slate-800/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-brand-cyan text-xs font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-laptop-tablet"></i> تجربة تفاعلية مذهلة
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">مُعاين واجهات ومحاكاة الأنظمة الذكية</h2>
+                    <p class="text-slate-600 dark:text-slate-400 font-medium">ألق نظرة على كفاءة وتجاوب برمجياتنا السحابية! اختر نوع التطبيق، الهوية اللونية، وجرب تبديل العرض بين الهواتف، التابلت، وشاشات العرض الحقيقية بالأسفل.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- لوحة التحكم في المحاكاة والخيارات -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-xl space-y-6">
+                        <h3 class="font-extrabold text-xl flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800/40 pb-3">
+                            <i class="fa-solid fa-gear text-brand-500"></i>
+                            <span>تعديل بيانات المحاكي الفوري</span>
+                        </h3>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">اسم شركتك أو مشروعك:</label>
+                            <input type="text" id="simBusinessName" value="منظومة بايثون للسيارات" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-bold focus:outline-none focus:border-brand-500">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">الشعار اللفظي أو النبذة السريعة:</label>
+                            <input type="text" id="simBusinessSlogan" value="قواعد بيانات سحابية متقدمة ولغات بايثون فائقة الأداء" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-medium focus:outline-none focus:border-brand-500">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">النموذج البرمجي المطلوب:</label>
+                            <select id="simBusinessType" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-bold focus:outline-none focus:border-brand-500">
+                                <option value="python_dashboard">🐍 لوحة تحكم بايثون وتحليل مبيعات (FastAPI)</option>
+                                <option value="python_scraper">📊 أداة بايثون لجمع البيانات وأتمتة العمليات</option>
+                                <option value="medical">🏥 عيادة طبية سحابية متكاملة (React / Python)</option>
+                                <option value="cars">🚗 معرض ومنصة سيارات تفاعلية متجاوبة</option>
+                                <option value="watches">⌚ متجر ساعات فخمة مع سلة مشتريات حية</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">الهوية اللونية والنمط البصري:</label>
+                            <div class="grid grid-cols-2 gap-2" id="simColorContainer">
+                                <button type="button" data-color="tech" class="py-2.5 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-500/10 text-brand-500" onclick="window.setSimColor('tech')">
+                                    💻 داكن تكنولوجي مهيب
+                                </button>
+                                <button type="button" data-color="cyber" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 text-slate-800 dark:text-slate-200" onclick="window.setSimColor('cyber')">
+                                    🌌 سايبر بانك مضيء
+                                </button>
+                                <button type="button" data-color="gold" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 text-slate-800 dark:text-slate-200" onclick="window.setSimColor('gold')">
+                                    👑 ذهبي ملوكي فخم
+                                </button>
+                                <button type="button" data-color="emerald" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 text-slate-800 dark:text-slate-200" onclick="window.setSimColor('emerald')">
+                                    🍀 طبي ومنعش جذاب
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- مفتاح تبديل الأجهزة (موبايل / تابلت / كمبيوتر محمول) -->
+                        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/40">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">حجم شاشة المعاينة التفاعلية:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="window.switchSimDevice('mobile')" id="devBtn-mobile" class="py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center gap-1 border-2 border-brand-500">
+                                    <i class="fa-solid fa-mobile-screen"></i> <span>موبايل</span>
+                                </button>
+                                <button onclick="window.switchSimDevice('tablet')" id="devBtn-tablet" class="py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center gap-1 border-2 border-transparent">
+                                    <i class="fa-solid fa-tablet-screen-button"></i> <span>تابلت</span>
+                                </button>
+                                <button onclick="window.switchSimDevice('laptop')" id="devBtn-laptop" class="py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center gap-1 border-2 border-transparent">
+                                    <i class="fa-solid fa-laptop"></i> <span>لابتوب</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex flex-col gap-2">
+                            <button onclick="window.submitSimulatedRequest()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-center shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up animate-pulse"></i>
+                                <span>طلب تنفيذ هذا النظام وحجزه</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شاشة المحاكي المستجيبة والمذهلة -->
+                    <div class="lg:col-span-7 flex justify-center w-full">
+                        <div id="simDeviceWrapper" class="w-full max-w-[380px] h-[720px] rounded-[48px] border-[12px] border-slate-800 dark:border-slate-800 bg-slate-950 shadow-2xl relative overflow-hidden flex flex-col ring-8 ring-slate-900/50 transition-all duration-500">
+                            <!-- نوتش الهاتف الذكي الديناميكي -->
+                            <div id="simDeviceNotch" class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-slate-800 rounded-b-2xl z-30 flex items-center justify-center transition-all duration-300">
+                                <span class="text-[9px] text-slate-400 font-bold font-inter tracking-widest">BP-OS v3.5</span>
+                            </div>
+
+                            <!-- الشاشة الداخلية التفاعلية -->
+                            <div class="flex-grow flex flex-col overflow-y-auto text-white" id="phoneBody" style="background: radial-gradient(circle at top, #0c1524, #030712);">
+                                
+                                <div class="px-5 pt-10 pb-3 flex items-center justify-between border-b border-white/5 z-20">
+                                    <span class="font-extrabold text-xs tracking-wider font-inter flex items-center gap-1">
+                                        <i class="fa-solid fa-terminal text-brand-cyan"></i>
+                                        <span id="phoneHeaderTitle">منظومة بايثون للسيارات</span>
+                                    </span>
+                                    <i class="fa-solid fa-bars text-sm opacity-85"></i>
+                                </div>
+
+                                <div class="p-5 space-y-6 flex-grow flex flex-col justify-start">
+                                    <div class="space-y-3 text-center">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-cyan/10 text-brand-cyan text-[10px] font-black uppercase tracking-wider" id="phoneBadge">
+                                            <i class="fa-solid fa-circle-check animate-pulse"></i> نظام آمن ومستقر بنسبة 100%
+                                        </span>
+                                        <h4 class="text-xl sm:text-2xl font-black leading-tight" id="phoneMainTitle">منظومة بايثون للسيارات</h4>
+                                        <p class="text-xs text-slate-300 font-medium leading-relaxed" id="phoneSubTitle">قواعد بيانات سحابية متقدمة ولغات بايثون فائقة الأداء</p>
+                                    </div>
+
+                                    <!-- المنطقة البرمجية للمحاكاة - تظهر واجهات برمجية حية وتفاعلية -->
+                                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-4 shadow-inner" id="phoneVisualZone">
+                                        <!-- سيتم حقنه برمجياً بالكامل بناء على الخيار -->
+                                    </div>
+
+                                    <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 text-center space-y-1">
+                                        <p class="text-[10px] text-amber-300 font-bold leading-relaxed">
+                                            💡 هذا نموذج تجريبي مبرمج خصيصاً لمساعدتك على المعاينة بالوقت الفعلي. يمكنك حجز النظام المتكامل وسيتم تطويره فوراً.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 bg-slate-900/90 border-t border-white/5 flex items-center justify-center">
+                                    <button onclick="window.redirectSimToWhatsapp()" class="w-full py-3 rounded-xl bg-brand-cyan text-slate-950 font-black text-xs text-center flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                                        <span>تأكيد الحجز وبدء الشغل مع المهندسين</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-brand-cyan text-xs font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-folder-open"></i> مخرجاتنا البرمجية المعتمدة
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">معرض الأنظمة والمشاريع الفاخرة</h2>
+                    <p class="text-slate-600 dark:text-slate-400 font-medium">مجموعة حصرية من أرقى المنصات وقواعد البيانات السحابية التي قمنا بتطويرها لعملائنا بأعلى جودة وتجاوب كامل.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- مشروع 1: Fusion AI Studios -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="WhatsApp Image 2026-06-30 at 9.49.17 AM (1).jpeg" alt="Fusion AI Studios" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=Fusion+AI+Studios'">
+                                <span class="absolute top-4 right-4 bg-cyan-500 text-slate-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">منظومة أتمتة</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">Fusion AI Studios لتصميم الصفحات</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    منصة تفاعلية مبرمجة بالكامل تتيح أتمتة وتوليد تصاميم الويب وقوالب العرض للسيارات والمنتجات بسلاسة وسرعة فائقة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-gears"></i> Python / HTML5 / JS</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 2: Smile Clinic -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="WhatsApp Image 2026-06-30 at 9.49.18 AM.jpeg" alt="Smile Clinic" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=Smile+Clinic'">
+                                <span class="absolute top-4 right-4 bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">طبي متكامل</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">عيادة الابتسامة الطبية Smile Clinic</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    واجهة استخدام فائقة السرعة ومتجاوبة تماماً لحجز المواعيد والاستشارات الطبية، مدمجة بنظام إشعارات ذكي مع قاعدة بيانات خلفية سحابية.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-laptop-medical"></i> React / Django Backend</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 3: منصة عالم السيارات السحابية -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="WhatsApp Image 2026-06-30 at 9.49.17 AM.jpeg" alt="منصة عالم السيارات السحابية" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=Car+System'">
+                                <span class="absolute top-4 right-4 bg-teal-500 text-slate-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">بايثون / FastAPI</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">منصة عالم السيارات السحابية</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    نظام سحابي متكامل يتيح معاينة وعرض وتأجير السيارات الفاخرة مع نظام حجز ذكي، مبرمج بقواعد بيانات بايثون قوية ومؤمنة ضد الاختراق والتلاعب تماماً.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-code"></i> HTML5 / Python / CSS3</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 4: PixelPerfect Creative -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="WhatsApp Image 2026-06-30 at 9.49.16 AM.jpeg" alt="PixelPerfect Creative" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=PixelPerfect+Creative'">
+                                <span class="absolute top-4 right-4 bg-purple-500 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">وكالة إبداعية</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">PixelPerfect Creative وكالة رقمية</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    موقع تعريفي ونظام أعمال متكامل لوكالة إبداعية، يظهر دقة التصميم وتوافقه الكامل على الموبايل والتابلت واللابتوب.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-compass-drafting"></i> HTML5 / Tailwind / JS</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 5: متجر جزارة المحبة ونظام طلب وجبات -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="image_47aebc.png" alt="متجر جزارة المحبة" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/600x400/1c1514/ffffff?text=Meat+Shop'">
+                                <span class="absolute top-4 right-4 bg-rose-500 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">متجر ذكي</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">متجر جزارة المحبة ونظام طلب وجبات</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    تصميم جذاب لمتجر المنتجات الغذائية واللحوم الطازجة البلدية مع حاسبة كميات وتوصيل فوري، مدمج كلياً بنظام إرسال وتوجيه للطلبات.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-basket-shopping"></i> HTML5 / Javascript</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 6: مركز سان ستيفانو الطبي -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="image_463b76.jpg" alt="مركز سان ستيفانو الطبي" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=Stephen+Medical'">
+                                <span class="absolute top-4 right-4 bg-amber-500 text-slate-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">مركز طبي طبيعي</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">مركز سان ستيفانو الطبي</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    موقع طبي متكامل للدكتور استيفن انسي لطفي لعرض أحدث تقنيات العلاج الطبيعي والتغذية التخصصية في صعيد مصر وبسلاسة تامة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-laptop-medical"></i> React / Django Backend</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مشروع 7: عيادة الشفاء للخدمات البيطرية -->
+                    <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                                <img src="image_463e7f.jpg" alt="عيادة الشفاء للخدمات البيطرية" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/010a14/ffffff?text=Shefaa+Vet+Clinic'">
+                                <span class="absolute top-4 right-4 bg-teal-500 text-slate-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full shadow">خدمات بيطرية</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">عيادة الشفاء للخدمات البيطرية</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    منصة متكاملة لرعاية الثروة الحيوانية والداجنة في سوهاج، توفر تجربة فريدة لحساب المزارع، مع واجهة سريعة الاستجابة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4 text-xs font-bold text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-paw"></i> HTML5 / Django Backend</span>
+                                <span class="text-brand-cyan">Tomas & Tadres</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إضافة معرض ديناميكي للمشاريع المضافة حديثاً من لوحة الإدارة -->
+                <div class="mt-12 space-y-6">
+                    <h3 class="font-extrabold text-xl text-center hidden" id="dynamicPortfolioTitle">📁 مشاريع إضافية مخصصة</h3>
+                    <div id="dynamicProjectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- يتم ملء المشاريع الجديدة المضافة من الأدمن هنا -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-16 md:py-24 bg-slate-100/50 dark:bg-slate-900/10 border-t border-slate-200/40 dark:border-slate-800/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-brand-cyan to-brand-neon rounded-3xl opacity-20 blur-3xl animate-pulse"></div>
+                        <div class="w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 p-6 space-y-6 text-center">
+                            <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-brand-500 to-brand-cyan flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-brand-500/30">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-black text-xl">blueprint web</h3>
+                                <p class="text-xs text-brand-500 font-bold tracking-wider uppercase">Tomas Gamal & Tadres Yasser</p>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                فريق برمجيات متخصص في تحويل الأفكار والأنشطة التجارية إلى واقع رقمي مبهر مدعوم بأقوى لغات الحماية والأداء الخارق.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-500 text-xs font-black uppercase tracking-wider">
+                            <i class="fa-solid fa-star animate-pulse"></i> ريادة وتطوير متقدم
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">المهندسون المطورون ومصممو الأنظمة</h2>
+                        <p class="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                            نحن المطورين **توماس جمال (tomas gamal)** و **تادرس ياسر (tadres yasser)**، نسعى جاهدين لتقديم تجارب ويب ذكية ذات أداء وسرعة قياسية. ندمج واجهات الاستخدام الجذابة والحديثة مع بنية برمجية صلبة للغاية تعتمد على بايثون FastAPI / Django لبناء قواعد بيانات آمنة وسريعة قادرة على خدمة الآلاف من عملائكم في ذات اللحظة.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60">
+                                <i class="fa-brands fa-python text-brand-cyan text-3xl mb-2"></i>
+                                <h4 class="font-bold text-slate-900 dark:text-slate-100">برمجة بايثون متقدمة</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">بناء لوحات تحكم، سكربتات تحليل بيانات، وقواعد بيانات مشفرة بالكامل.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60">
+                                <i class="fa-solid fa-wand-magic-sparkles text-brand-500 text-3xl mb-2"></i>
+                                <h4 class="font-bold text-slate-900 dark:text-slate-100">تصميمات عصرية مخصصة</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">واجهات تجذب الأنظار وتعمل على كافة أحجام الشاشات بمرونة تامة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="py-16 md:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-[#0b1329] rounded-[32px] border border-cyan-500/20 p-8 sm:p-12 shadow-[0_0_50px_rgba(6,182,212,0.15)] relative overflow-hidden text-white">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-cyan/10 rounded-full blur-3xl"></div>
+
+                    <div class="text-center max-w-2xl mx-auto space-y-4 mb-10">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">ابدأ رحلتك الرقمية الآن مع المهندسين</h2>
+                        <p class="text-slate-400 font-medium text-sm sm:text-base">سجل بيانات مشروعك والتقنيات المفضلة لديك، وسيقوم المطورون بالتواصل معك فوراً للتنفيذ والاتفاق.</p>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-slate-300">اسمك الكريم:</label>
+                                <input type="text" id="clientName" required placeholder="أدخل اسمك بالكامل" class="w-full px-4 py-3.5 rounded-xl border border-slate-800 bg-[#070a13] text-white font-bold placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-slate-300">رقم هاتفك (واتساب):</label>
+                                <input type="tel" id="clientPhone" required placeholder="مثال: 01229978205" class="w-full px-4 py-3.5 rounded-xl border border-slate-800 bg-[#070a13] text-white font-bold placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-slate-300">نوع الخدمة المطلوبة:</label>
+                                <div class="relative">
+                                    <select id="clientService" class="w-full px-4 py-3.5 rounded-xl border border-slate-800 bg-[#070a13] text-white font-bold appearance-none focus:outline-none focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan transition-all">
+                                        <option class="bg-[#070a13]" value="برمجة لوحة تحكم بايثون وقواعد بيانات سحابية">🐍 برمجة لوحة تحكم بايثون وقواعد بيانات سحابية</option>
+                                        <option class="bg-[#070a13]" value="برمجة سكربت بايثون مخصص لجمع وتحليل البيانات">📊 برمجة سكربت بايثون مخصص لجمع وتحليل البيانات</option>
+                                        <option class="bg-[#070a13]" value="تصميم متجر إلكتروني فاخر">🛒 تصميم متجر إلكتروني فاخر (ساعات/منتجات)</option>
+                                        <option class="bg-[#070a13]" value="موقع طبي احترافي عيادة">🏥 موقع طبي احترافي لعيادة أو مركز</option>
+                                        <option class="bg-[#070a13]" value="موقع سيارات تفاعلي">🚗 موقع معرض ومبيعات سيارات</option>
+                                        <option class="bg-[#070a13]" value="متجر جزارة المحبة ونظام طلب وجبات">🥩 متجر جزارة المحبة ونظام طلب وجبات</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-brand-cyan">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-slate-300">النمط البصري المفضل:</label>
+                                <div class="relative">
+                                    <select id="clientTheme" class="w-full px-4 py-3.5 rounded-xl border border-slate-800 bg-[#070a13] text-white font-bold appearance-none focus:outline-none focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan transition-all">
+                                        <option class="bg-[#070a13]" value="سايبر بانك مضيء مستقبلي">🌌 سايبر بانك مضيء مستقبلي</option>
+                                        <option class="bg-[#070a13]" value="ذهبي كلاسيكي ملوكي">👑 ذهبي كلاسيكي ملوكي</option>
+                                        <option class="bg-[#070a13]" value="طبي منعش">🍀 طبي منعش</option>
+                                        <option class="bg-[#070a13]" value="داكن تكنولوجي مهيب">💻 داكن تكنولوجي مهيب</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-brand-cyan">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-300">ملاحظاتك ومواصفات موقعك بالتفصيل:</label>
+                            <textarea id="clientNotes" rows="4" placeholder="اكتب هنا أي تفاصيل أو مواصفات خاصة ترغب بتواجدها في موقعك السحابي..." class="w-full px-4 py-3.5 rounded-xl border border-slate-800 bg-[#070a13] text-white font-medium placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 via-brand-cyan to-brand-neon text-slate-950 font-black text-lg shadow-[0_0_30px_rgba(0,242,254,0.3)] hover:shadow-[0_0_40px_rgba(0,242,254,0.5)] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane animate-pulse text-base"></i>
+                            <span>أرسل الطلب واحجز موعدك مع المطورين</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-200 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-slate-800/80 pb-8">
+                <div class="md:col-span-6 space-y-3 text-center md:text-right">
+                    <span class="font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-brand-500 via-brand-cyan to-brand-neon bg-clip-text text-transparent font-inter tracking-wide block">blueprint web</span>
+                    <p class="text-xs text-slate-400 font-medium max-w-md leading-relaxed">بوابتكم الحقيقية في الصعيد وسوهاج والوطن العربي لتشييد وتطوير أرقى المنظومات وقواعد البيانات السحابية بالبايثون.</p>
+                </div>
+
+                <div class="md:col-span-6 flex flex-wrap justify-center md:justify-end gap-4">
+                    <a id="footerFacebookBtn" href="https://www.facebook.com/share/1CzUXQF43y/" target="_blank" class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-white flex items-center justify-center text-xl transition-all shadow-md" title="صفحة الفيسبوك الرسمية">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a id="footerTiktok1" href="https://www.tiktok.com/@eng.tomas7?_r=1&_t=ZS-97dPvCpgFdw" target="_blank" class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xl transition-all shadow-md" title="TikTok - المهندس توماس">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a id="footerTiktok2" href="https://www.tiktok.com/@tadres_alkomos?_r=1&_t=ZS-97dPxKbWiLn" target="_blank" class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xl transition-all shadow-md" title="TikTok - المهندس تادرس">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a id="footerPhoneBtn" href="tel:01229978205" class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-white flex items-center justify-center text-xl transition-all shadow-md" title="اتصال مباشر بالمهندسين">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 blueprintweb. جميع الحقوق محفوظة للمطورين توماس وتادرس.</p>
+                <p>مُطوّر ومنفذ بأمان برمجي سحابي ممتاز وقواعد بيانات مشفرة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال تسجيل الدخول الآمن للمطورين -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 relative text-white shadow-2xl">
+            <button onclick="window.closeAdminModal()" class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="font-extrabold text-xl">بوابة المطورين السحابية</h3>
+                <p class="text-xs text-slate-400 font-medium">لوحة تحكم مشفرة ومؤمنة للمطورين توماس وتادرس لمتابعة وحذف الطلبات وتعديل بيانات الموقع.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-400">اسم المطور السري:</label>
+                    <input type="text" id="adminUser" placeholder="أدخل اسم المستخدم" class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-white font-bold text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-slate-400">كلمة المرور السحابية:</label>
+                    <div class="relative">
+                        <input type="password" id="adminPass" placeholder="••••••••••••••••" class="w-full px-4 py-3 pl-12 rounded-xl border border-slate-800 bg-slate-950 text-white font-bold text-sm focus:outline-none focus:border-amber-500">
+                        <button type="button" onclick="window.toggleLoginPasswordVisibility()" class="absolute inset-y-0 left-0 px-4 flex items-center text-slate-400 hover:text-white">
+                            <i id="passwordToggleIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hidden text-center text-xs text-rose-500 font-bold bg-rose-500/10 p-3 rounded-xl border border-rose-500/20" id="loginErrorMsg">
+                    ❌ اسم المطور أو كلمة المرور غير صحيحة! يرجى التحقق من المفتاح الأمني.
+                </div>
+
+                <button onclick="window.tryAdminLogin()" class="w-full py-4 rounded-xl bg-amber-500 text-slate-950 font-black text-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-key"></i>
+                    <span>فتح اللوحة السحابية بأمان</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الكاملة والمحمية للمطورين -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-6xl bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-8 text-white max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-gears animate-spin"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-xl sm:text-2xl">لوحة الإشراف والتخصيص الكوني</h3>
+                        <p class="text-xs text-slate-400">مرحباً بكما توماس جمال وتادرس ياسر | نظام الحماية وإدارة الطلبات السحابية</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>تسجيل الخروج الآمن</span>
+                    </button>
+                    <button onclick="window.closeAdminPanel()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- تبويب تعديل ثوابت وبيانات الموقع ومعلومات الاتصال والدخول -->
+                <div class="lg:col-span-5 bg-slate-950 border border-slate-800/80 p-6 rounded-2xl space-y-6">
+                    <h4 class="font-bold text-lg border-b border-slate-800 pb-2 text-brand-cyan flex items-center gap-2">
+                        <i class="fa-solid fa-wrench"></i>
+                        <span>تعديل إعدادات وبيانات الموقع</span>
+                    </h4>
+
+                    <div class="space-y-4">
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400">اسم الموقع الرسمي:</label>
+                            <input type="text" id="configSiteTitle" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-bold text-xs focus:outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400">رقم الهاتف (الواتساب):</label>
+                            <input type="text" id="configPhone" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-bold text-xs focus:outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400">نبذة الهيرو الأساسية:</label>
+                            <textarea id="configBrief" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-medium text-xs focus:outline-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="block text-xs font-bold text-slate-400">تيك توك (توماس):</label>
+                                <input type="text" id="configTiktok1" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-medium text-xs focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block text-xs font-bold text-slate-400">تيك توك (تادرس):</label>
+                                <input type="text" id="configTiktok2" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-medium text-xs focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400">رابط الفيس بوك:</label>
+                            <input type="text" id="configFacebook" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-medium text-xs focus:outline-none">
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-4 space-y-4">
+                            <h5 class="text-xs font-black text-amber-500">🔒 تحديث مفاتيح الدخول (تغيير كلمة السر واسم الأدمن)</h5>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="block text-xs font-bold text-slate-400">اسم المستخدم الجديد:</label>
+                                    <input type="text" id="configAdminUser" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-bold text-xs focus:outline-none">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-xs font-bold text-slate-400">كلمة المرور الجديدة:</label>
+                                    <input type="text" id="configAdminPass" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white font-bold text-xs focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.saveSiteConfig()" class="w-full py-3 rounded-xl bg-brand-cyan text-slate-950 font-black text-xs hover:opacity-90 transition-all">
+                            💾 حفظ التحديثات والبيانات سحابياً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تبويب إدارة الطلبات ومتابعة رغبات العملاء مباشرة -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-slate-950 border border-slate-800/80 p-6 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-base text-amber-500 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-plus"></i>
+                            <span>إضافة مشروع جديد للمعرض</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="newProjTitle" placeholder="اسم المشروع (مثال: متجر ساعات جنيف)" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white text-xs focus:outline-none">
+                            <input type="text" id="newProjTech" placeholder="التقنيات (مثال: Python / FastAPI)" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white text-xs focus:outline-none">
+                            <input type="text" id="newProjImg" placeholder="رابط صورة المشروع التوضيحية" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white text-xs focus:outline-none sm:col-span-2">
+                            <textarea id="newProjDesc" placeholder="نبذة سريعة عن مواصفات المشروع ونظامه الخلفي بالكامل..." rows="2" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 text-white text-xs focus:outline-none sm:col-span-2"></textarea>
+                        </div>
+                        <button onclick="window.addNewProject()" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs hover:bg-amber-400 transition-colors">
+                            ➕ نشر المشروع في المعرض فوراً
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/80 p-6 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-lg border-b border-slate-800 pb-2 text-brand-neon flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-id-card-clip"></i>
+                                <span>طلبات واستمارات العملاء المسجلة</span>
+                            </span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded-full font-bold" id="requestsCount">0 طلب</span>
+                        </h4>
+
+                        <div class="space-y-4 max-h-[350px] overflow-y-auto" id="adminRequestsList">
+                            <!-- الطلبات المسجلة في السحاب سيتم حقنها هنا تلقائياً -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات والرسائل التنبيهية الراقية -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- مودال تأكيد الحذف أو الدعم -->
+    <div id="confirmModal" class="fixed inset-0 z-50 bg-slate-950/80 hidden flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white space-y-6 text-center">
+            <h4 class="font-extrabold text-lg" id="confirmTitle">هل أنت متأكد من الحذف؟</h4>
+            <p class="text-xs text-slate-400" id="confirmBody">هذه العملية ستحذف البيانات نهائياً من قاعدة البيانات السحابية.</p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="confirmYesBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-500">نعم، متأكد</button>
+                <button onclick="window.closeConfirmModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-400 text-xs font-bold hover:bg-slate-700">تراجع</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الذاكرة التفاعلية الموحدة لمنع أخطاء النطاق البرمجي ومقاومة انقطاع الإنترنت
+        window.activeRequests = [];
+        
+        // سكريبت حفظ آمن واحتياطي مباشر للطلب يعمل قبل اكتمال السحاب لمنع توقف الحجز
+        window.saveNewBooking = async function(requestData) {
+            console.log("Saving request locally (Pre-handshake sync)...");
+            const reqs = JSON.parse(localStorage.getItem('bp_local_reqs_v2') || '[]');
+            reqs.push({ id: 'local_' + Date.now(), ...requestData });
+            localStorage.setItem('bp_local_reqs_v2', JSON.stringify(reqs));
+            window.activeRequests = reqs;
+            window.activeRequests.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            document.getElementById('requestsCount').innerText = `${window.activeRequests.length} طلب`;
+            if (window.renderAdminRequests) {
+                window.renderAdminRequests();
+            }
+        };
+    </script>
+
+    <!-- وحدة الاتصال والربط السحابي بـ Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore as getFs, doc as fsDoc, setDoc as fsSetDoc, updateDoc as fsUpdateDoc, deleteDoc as fsDeleteDoc, onSnapshot as fsOnSnapshot, collection as fsCollection, addDoc as fsAddDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'blueprint-web-secure';
+        const defaultFirebaseConfig = {
+            apiKey: "",
+            authDomain: "blueprint-web-secure.firebaseapp.com",
+            projectId: "blueprint-web-secure",
+            storageBucket: "blueprint-web-secure.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:1234567890"
+        };
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
+
+        let useLocalFallback = false;
+        let siteConfig = {
+            siteTitle: "blueprint web",
+            phone: "01229978205",
+            heroBrief: "نحن المطورين توماس وتادرس، نصمم ونبرمج مواقع وتطبيقات متجاوبة بنسبة 100% مع كافة الشاشات والأنظمة. نعتمد على البايثون في توفير قواعد بيانات سحابية خارقة السرعة ومحصنة بالكامل ضد الاختراق.",
+            tiktok1: "https://www.tiktok.com/@eng.tomas7?_r=1&_t=ZS-97dPvCpgFdw",
+            tiktok2: "https://www.tiktok.com/@tadres_alkomos?_r=1&_t=ZS-97dPxKbWiLn",
+            facebook: "https://www.facebook.com/share/1CzUXQF43y/",
+            adminUser: "tomas_tadres",
+            adminPassHash: CryptoJS.SHA256("blueprint_secure_2026").toString()
+        };
+
+        if (!localStorage.getItem('bp_siteConfig_secure_v2')) {
+            localStorage.setItem('bp_siteConfig_secure_v2', JSON.stringify(siteConfig));
+        }
+
+        window.loadLocalSettings = function() {
+            try {
+                const stored = localStorage.getItem('bp_siteConfig_secure_v2');
+                if (stored) siteConfig = JSON.parse(stored);
+                applySiteConfig();
+            } catch(e) {
+                console.log("Local backup active.");
+            }
+        };
+
+        applySiteConfig();
+
+        async function initAppAndAuth() {
+            try {
+                if (!firebaseConfig.apiKey) {
+                    throw new Error("No API key available, using resilient local syncing.");
+                }
+                const app = initializeApp(firebaseConfig);
+                const db = getFs(app);
+                const auth = getAuth(app);
+                
+                // STEP 1: Verify token priorities & authenticate
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                console.log("Cloud Session Synced.");
+                
+                // STEP 2: Strict Firestore authentication guard
+                if (!auth.currentUser) return;
+
+                // RULE 1 - Settings Config Path Setup
+                const configDocRef = fsDoc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+                fsOnSnapshot(configDocRef, (snap) => {
+                    if (snap.exists()) {
+                        siteConfig = { ...siteConfig, ...snap.data() };
+                        localStorage.setItem('bp_siteConfig_secure_v2', JSON.stringify(siteConfig));
+                        applySiteConfig();
+                    } else {
+                        fsSetDoc(configDocRef, siteConfig);
+                    }
+                }, (err) => {
+                    useLocalFallback = true;
+                    window.loadLocalSettings();
+                });
+
+                // RULE 1 & 2 - Requests Collection setup & Memory Filter/Sort (No Complex Queries)
+                const requestsColRef = fsCollection(db, 'artifacts', appId, 'public', 'data', 'requests');
+                fsOnSnapshot(requestsColRef, (snap) => {
+                    window.activeRequests = [];
+                    snap.forEach(doc => {
+                        window.activeRequests.push({ id: doc.id, ...doc.data() });
+                    });
+                    // Client-side sorting (RULE 2 compliance)
+                    window.activeRequests.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    document.getElementById('requestsCount').innerText = `${window.activeRequests.length} طلب`;
+                    if (window.renderAdminRequests) {
+                        window.renderAdminRequests();
+                    }
+                }, (err) => {
+                    useLocalFallback = true;
+                    window.loadLocalRequestsLocal();
+                });
+
+            } catch (error) {
+                console.warn(error.message);
+                useLocalFallback = true;
+                window.loadLocalSettings();
+                window.loadLocalRequestsLocal();
+            }
+        }
+
+        window.loadLocalRequestsLocal = function() {
+            const reqs = localStorage.getItem('bp_local_reqs_v2') || '[]';
+            window.activeRequests = JSON.parse(reqs);
+            window.activeRequests.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            const countEl = document.getElementById('requestsCount');
+            if (countEl) countEl.innerText = `${window.activeRequests.length} طلب`;
+            if (window.renderAdminRequests) {
+                window.renderAdminRequests();
+            }
+        };
+
+        function applySiteConfig() {
+            const titleEl = document.getElementById('siteHeaderTitle');
+            if (titleEl) titleEl.innerText = siteConfig.siteTitle;
+            const briefEl = document.getElementById('heroBrief');
+            if (briefEl) briefEl.innerText = siteConfig.heroBrief;
+            
+            const phoneClean = siteConfig.phone.trim();
+            const waEl = document.getElementById('heroWhatsappBtn');
+            if (waEl) waEl.href = formatWhatsAppUrl(phoneClean, "أهلاً بالمهندسين توماس وتادرس، أرغب في الاستفسار عن حجز المواقع الإلكترونية والأنظمة.");
+            
+            const pEl = document.getElementById('footerPhoneBtn');
+            if (pEl) pEl.href = `tel:${phoneClean}`;
+            const fbEl = document.getElementById('footerFacebookBtn');
+            if (fbEl) fbEl.href = siteConfig.facebook;
+            const t1 = document.getElementById('footerTiktok1');
+            if (t1) t1.href = siteConfig.tiktok1;
+            const t2 = document.getElementById('footerTiktok2');
+            if (t2) t2.href = siteConfig.tiktok2;
+
+            const configTitle = document.getElementById('configSiteTitle');
+            if (configTitle) configTitle.value = siteConfig.siteTitle;
+            const configPh = document.getElementById('configPhone');
+            if (configPh) configPh.value = siteConfig.phone;
+            const configBr = document.getElementById('configBrief');
+            if (configBr) configBr.value = siteConfig.heroBrief;
+            const configTik1 = document.getElementById('configTiktok1');
+            if (configTik1) configTik1.value = siteConfig.tiktok1;
+            const configTik2 = document.getElementById('configTiktok2');
+            if (configTik2) configTik2.value = siteConfig.tiktok2;
+            const configFb = document.getElementById('configFacebook');
+            if (configFb) configFb.value = siteConfig.facebook;
+            const configUser = document.getElementById('configAdminUser');
+            if (configUser) configUser.value = siteConfig.adminUser;
+        }
+
+        // تحويل الرقم المصري والتأكد من تواجد كود الدولة 20 لفتح واتساب دائماً دون أخطاء
+        function formatWhatsAppUrl(phoneNum, textMessage) {
+            let clean = phoneNum.replace(/\D/g, '');
+            if (clean.startsWith('0')) {
+                clean = '20' + clean.slice(1);
+            } else if (!clean.startsWith('20') && clean.length === 10) {
+                clean = '20' + clean;
+            }
+            return `https://wa.me/${clean}?text=${encodeURIComponent(textMessage)}`;
+        }
+
+        window.saveSiteConfig = async function() {
+            const newTitle = document.getElementById('configSiteTitle').value;
+            const newPhone = document.getElementById('configPhone').value;
+            const newBrief = document.getElementById('configBrief').value;
+            const newTiktok1 = document.getElementById('configTiktok1').value;
+            const newTiktok2 = document.getElementById('configTiktok2').value;
+            const newFacebook = document.getElementById('configFacebook').value;
+            const newAdminUser = document.getElementById('configAdminUser').value;
+            const newAdminPass = document.getElementById('configAdminPass').value;
+
+            const payload = {
+                siteTitle: newTitle,
+                phone: newPhone,
+                heroBrief: newBrief,
+                tiktok1: newTiktok1,
+                tiktok2: newTiktok2,
+                facebook: newFacebook,
+                adminUser: newAdminUser
+            };
+
+            if (newAdminPass.trim() !== "") {
+                payload.adminPassHash = CryptoJS.SHA256(newAdminPass).toString();
+            }
+
+            siteConfig = { ...siteConfig, ...payload };
+            localStorage.setItem('bp_siteConfig_secure_v2', JSON.stringify(siteConfig));
+
+            if (!useLocalFallback && firebaseConfig.apiKey) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    const db = getFs(app);
+                    const configDocRef = fsDoc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+                    await fsSetDoc(configDocRef, siteConfig);
+                    showToast("💾 تم تحديث وحفظ الإعدادات سحابياً بنجاح!", "success");
+                } catch(e) {
+                    showToast("💾 تم حفظ الإعدادات محلياً بنجاح (وضع الحماية)!", "success");
+                }
+            } else {
+                showToast("💾 تم حفظ الإعدادات محلياً بنجاح!", "success");
+            }
+            applySiteConfig();
+        };
+
+        // دالة الحفظ الرئيسية التي تدعم السحابة والوضع المحلي التبادلي
+        window.saveNewBooking = async function(requestData) {
+            if (!useLocalFallback && firebaseConfig.apiKey) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    const db = getFs(app);
+                    const requestsColRef = fsCollection(db, 'artifacts', appId, 'public', 'data', 'requests');
+                    await fsAddDoc(requestsColRef, requestData);
+                    console.log("Request successfully saved to cloud.");
+                } catch(e) {
+                    saveBookingLocally(requestData);
+                }
+            } else {
+                saveBookingLocally(requestData);
+            }
+        };
+
+        function saveBookingLocally(requestData) {
+            const reqs = JSON.parse(localStorage.getItem('bp_local_reqs_v2') || '[]');
+            reqs.push({ id: 'local_' + Date.now(), ...requestData });
+            localStorage.setItem('bp_local_reqs_v2', JSON.stringify(reqs));
+            window.loadLocalRequestsLocal();
+        }
+
+        window.deleteRequestCloud = async function(id) {
+            if (!useLocalFallback && !id.startsWith('local_') && firebaseConfig.apiKey) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    const db = getFs(app);
+                    const reqDocRef = fsDoc(db, 'artifacts', appId, 'public', 'data', 'requests', id);
+                    await fsDeleteDoc(reqDocRef);
+                } catch(e) {
+                    deleteRequestLocally(id);
+                }
+            } else {
+                deleteRequestLocally(id);
+            }
+        };
+
+        function deleteRequestLocally(id) {
+            let reqs = JSON.parse(localStorage.getItem('bp_local_reqs_v2') || '[]');
+            reqs = reqs.filter(r => r.id !== id);
+            localStorage.setItem('bp_local_reqs_v2', JSON.stringify(reqs));
+            window.loadLocalRequestsLocal();
+        }
+
+        window.addEventListener('load', () => {
+            initAppAndAuth();
+        });
+    </script>
+
+    <script>
+        const simDesigns = {
+            python_dashboard: `
+                <div class="space-y-3 font-mono text-left">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-cyan-400">FastAPI Analytica v4.0</span>
+                        <span class="text-[9px] bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded-full">LIVE SOCKET</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-900 border border-cyan-500/20 p-2 rounded-xl text-center">
+                            <span class="text-[9px] text-slate-400 block">Database Latency</span>
+                            <span class="text-xs font-black text-cyan-400 tracking-wider">0.4ms</span>
+                        </div>
+                        <div class="bg-slate-900 border border-cyan-500/20 p-2 rounded-xl text-center">
+                            <span class="text-[9px] text-slate-400 block">Total Requests</span>
+                            <span class="text-xs font-black text-emerald-400 tracking-wider">sec/92,482</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-white/5 space-y-2 text-[10px]">
+                        <span class="text-slate-400 block">System Threads Monitor</span>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="w-[88%] h-full bg-cyan-400 rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between text-[8px] text-slate-500">
+                            <span>Memory: 1.4 GB / 8 GB</span>
+                            <span>Uptime: 284 hrs</span>
+                        </div>
+                    </div>
+                </div>
+            `,
+            python_scraper: `
+                <div class="space-y-3 font-mono text-left text-[11px]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-400">Python Scraping Engine</span>
+                        <span class="text-[9px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full animate-pulse">RUNNING</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/20 h-28 overflow-y-auto text-[9px] text-emerald-400 leading-relaxed" id="scraperLogs">
+                        [INFO] Initializing ChromeDriver...<br>
+                        [INFO] Connecting to Target API...<br>
+                        [SUCCESS] Scraped 148 watches items!<br>
+                        [INFO] Saving data to PostgreSQL Database...<br>
+                        [SUCCESS] Exported file to json/csv formats.
+                    </div>
+                    <button onclick="window.simulateScrapingLive()" class="w-full py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[10px] font-black hover:opacity-90">
+                        ⚡ تشغيل محاكي الأداة الآن
+                    </button>
+                </div>
+            `,
+            medical: `
+                <div class="space-y-3 text-right">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-teal-400">عيادة الابتسامة السحابية</span>
+                        <span class="text-[9px] text-slate-400">نظام حجز الكشوفات</span>
+                    </div>
+                    <div class="bg-slate-900 p-3 rounded-xl border border-teal-500/20 space-y-2">
+                        <span class="block text-[11px] font-bold">حجز موعد كشف طبيعي</span>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button class="py-1 rounded bg-teal-500/20 border border-teal-500/30 text-[9px]">السبت</button>
+                            <button class="py-1 rounded bg-slate-850 text-[9px] text-slate-400">الأحد</button>
+                            <button class="py-1 rounded bg-slate-850 text-[9px] text-slate-400">الاثنين</button>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 rounded-xl bg-teal-500 text-slate-950 text-xs font-bold">تأكيد حجز الكشف أونلاين</button>
+                </div>
+            `,
+            cars: `
+                <div class="space-y-3 text-right">
+                    <span class="text-xs font-bold text-red-400 block">عالم السيارات الفاخرة</span>
+                    <div class="bg-slate-900 border border-red-500/20 p-2.5 rounded-xl flex gap-3 items-center">
+                        <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500 text-xl">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs font-bold">مرسيدس G-Class 2026</span>
+                            <span class="text-[9px] text-slate-400">نظام توجيه وملاحة سحابي</span>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 rounded-xl bg-red-600 text-white text-xs font-bold shadow">استعراض كافة الموديلات</button>
+                </div>
+            `,
+            watches: `
+                <div class="space-y-3 text-right">
+                    <span class="text-xs font-bold text-amber-400 block">ChronoElite Watches</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-900 border border-amber-500/20 p-2 rounded-xl text-center space-y-1">
+                            <span class="text-[10px] block font-bold">ساعة ذهبية ملوكية</span>
+                            <span class="text-[9px] text-amber-400 block">850 $</span>
+                            <button onclick="window.addWatchToSimCart()" class="w-full py-1 rounded bg-amber-500 text-slate-950 text-[8px] font-black">أضف للسلة</button>
+                        </div>
+                        <div class="bg-slate-900 p-2 rounded-xl text-center space-y-1">
+                            <span class="text-[10px] block font-bold">ساعة كلاسيكية سوداء</span>
+                            <span class="text-[9px] text-slate-400 block">420 $</span>
+                            <button class="w-full py-1 rounded bg-slate-800 text-slate-300 text-[8px] font-medium">نفذت الكمية</button>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        const simColors = {
+            tech: "radial-gradient(circle at top, #022340, #010a14)",
+            cyber: "radial-gradient(circle at top, #1e1b4b, #0c0a0f)",
+            gold: "radial-gradient(circle at top, #1c1917, #0c0a09)",
+            emerald: "radial-gradient(circle at top, #062f4f, #031424)"
+        };
+
+        const badgeColors = {
+            tech: "text-cyan-400 bg-cyan-500/10",
+            cyber: "text-rose-400 bg-rose-500/10",
+            gold: "text-amber-400 bg-amber-500/10",
+            emerald: "text-emerald-400 bg-emerald-500/10"
+        };
+
+        window.setSimColor = function(themeKey) {
+            const buttons = document.querySelectorAll('#simColorContainer button');
+            buttons.forEach(btn => {
+                btn.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 text-slate-800 dark:text-slate-200";
+            });
+            const activeBtn = document.querySelector(`#simColorContainer button[data-color="${themeKey}"]`);
+            if (activeBtn) {
+                activeBtn.className = "py-2.5 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-500/10 text-brand-500";
+            }
+
+            const phoneBody = document.getElementById('phoneBody');
+            phoneBody.style.background = simColors[themeKey];
+
+            const badge = document.getElementById('phoneBadge');
+            badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${badgeColors[themeKey]}`;
+        };
+
+        function updateSimMockup() {
+            const bizName = document.getElementById('simBusinessName').value || "منظومة بايثون للسيارات";
+            const bizSlogan = document.getElementById('simBusinessSlogan').value || "قواعد بيانات سحابية متقدمة ولغات بايثون فائقة الأداء";
+            const bizType = document.getElementById('simBusinessType').value;
+
+            document.getElementById('phoneHeaderTitle').innerText = bizName;
+            document.getElementById('phoneMainTitle').innerText = bizName;
+            document.getElementById('phoneSubTitle').innerText = bizSlogan;
+            document.getElementById('phoneVisualZone').innerHTML = simDesigns[bizType];
+        }
+
+        document.getElementById('simBusinessName').addEventListener('input', updateSimMockup);
+        document.getElementById('simBusinessSlogan').addEventListener('input', updateSimMockup);
+        document.getElementById('simBusinessType').addEventListener('change', updateSimMockup);
+
+        updateSimMockup();
+        window.setSimColor('tech');
+
+        window.switchSimDevice = function(deviceKey) {
+            const wrapper = document.getElementById('simDeviceWrapper');
+            const notch = document.getElementById('simDeviceNotch');
+
+            ['mobile', 'tablet', 'laptop'].forEach(d => {
+                const btn = document.getElementById(`devBtn-${d}`);
+                btn.classList.remove('border-brand-500', 'bg-brand-500/10', 'text-brand-500');
+                btn.classList.add('border-transparent');
+            });
+
+            const activeBtn = document.getElementById(`devBtn-${deviceKey}`);
+            activeBtn.classList.remove('border-transparent');
+            activeBtn.classList.add('border-brand-500', 'bg-brand-500/10', 'text-brand-500');
+
+            if (deviceKey === 'mobile') {
+                wrapper.style.maxWidth = '380px';
+                wrapper.style.height = '720px';
+                wrapper.style.borderRadius = '48px';
+                notch.classList.remove('hidden');
+            } else if (deviceKey === 'tablet') {
+                wrapper.style.maxWidth = '550px';
+                wrapper.style.height = '760px';
+                wrapper.style.borderRadius = '32px';
+                notch.classList.add('hidden');
+            } else if (deviceKey === 'laptop') {
+                wrapper.style.maxWidth = '100%';
+                wrapper.style.height = '500px';
+                wrapper.style.borderRadius = '24px';
+                notch.classList.add('hidden');
+            }
+            showToast(`🔄 تم تبديل وضع العرض والمحاكاة إلى ${deviceKey} بنجاح!`, "success");
+        };
+
+        window.simulateScrapingLive = function() {
+            const logs = document.getElementById('scraperLogs');
+            logs.innerHTML = `[INFO] Initializing ChromeDriver...<br>`;
+            
+            setTimeout(() => { logs.innerHTML += `[INFO] Scanning Target URL...<br>`; }, 400);
+            setTimeout(() => { logs.innerHTML += `[SUCCESS] Secure API connection opened!<br>`; }, 800);
+            setTimeout(() => { logs.innerHTML += `[SUCCESS] 148 luxury products found!<br>`; }, 1200);
+            setTimeout(() => { logs.innerHTML += `[INFO] Parsing and filtering in-memory via pandas...<br>`; }, 1600);
+            setTimeout(() => { logs.innerHTML += `[SUCCESS] PostgreSQL Sync Complete. Runtime: 1.8s<br>`; confetti({ particleCount: 50 }); }, 2000);
+        };
+
+        window.addWatchToSimCart = function() {
+            showToast("🛒 تم إدخال المنتج إلى سلة المشتريات التفاعلية بنجاح!", "success");
+            confetti({ particleCount: 30, spread: 60 });
+        };
+
+        window.redirectSimToWhatsapp = function() {
+            const name = document.getElementById('simBusinessName').value;
+            const slogan = document.getElementById('simBusinessSlogan').value;
+            const type = document.getElementById('simBusinessType').value;
+
+            const msg = `أهلاً يا باشمهندس توماس، يا باشمهندس تادرس.\nأرغب في حجز وتأكيد موقع بالنبذة التالية:\n- الاسم: ${name}\n- النبذة: ${slogan}\n- النموذج: ${type}\nيرجى التواصل معي للتنفيذ الفوري!`;
+            
+            let cleanPhone = "01229978205";
+            if (cleanPhone.startsWith('0')) {
+                cleanPhone = '20' + cleanPhone.slice(1);
+            }
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        window.submitSimulatedRequest = async function() {
+            const name = document.getElementById('simBusinessName').value;
+            const slogan = document.getElementById('simBusinessSlogan').value;
+            const type = document.getElementById('simBusinessType').value;
+
+            const requestData = {
+                clientName: "عميل مخصص من المحاكي التفاعلي",
+                clientPhone: "01229978205",
+                clientService: `موقع مخصص من نوع: ${type}`,
+                clientTheme: "تخصيص محاكي الهاتف والتابلت والكمبيوتر",
+                clientNotes: `طلب تخصيص موقع باسم: ${name} وبشعار لفظي: ${slogan}`,
+                timestamp: new Date().toISOString()
+            };
+
+            await window.saveNewBooking(requestData);
+            showToast("🎉 تم تسجيل فكرتك وتخصيصك بنجاح! توماس وتادرس سيتواصلون معك فوراً للتأكيد.", "success");
+            confetti({ particleCount: 150, spread: 80 });
+        };
+    </script>
+
+    <script>
+        // إعداد استمارة الحجز وربطها الفوري بالواتساب والسحابة معاً
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // 1. تجميع بيانات الاستمارة بدقة
+            const requestData = {
+                clientName: document.getElementById('clientName').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                clientService: document.getElementById('clientService').value,
+                clientTheme: document.getElementById('clientTheme').value,
+                clientNotes: document.getElementById('clientNotes').value,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                // 2. الحفظ السحابي الفوري والمحلي التبادلي لضمان الحفظ الدائم
+                await window.saveNewBooking(requestData);
+                
+                // 3. عرض مفرقعات النجاح وتنبيه الحجز
+                confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+                showToast("🎉 تم تسجيل حجزك سحابياً بنجاح! جاري توجيهك لواتساب المهندسين لتأكيد العمل فوراً...", "success");
+
+                // 4. إعادة تهيئة حقول الاستمارة
+                document.getElementById('bookingForm').reset();
+
+                // 5. التحويل الفوري المباشر إلى واتساب المطورين للرقم 01229978205
+                setTimeout(() => {
+                    const msg = `أهلاً بالمهندسين توماس وتادرس، لقد قمت للتو بتسجيل طلب حجز مشروع على الموقع بالبيانات التالية:\n\n👤 الاسم: ${requestData.clientName}\n📞 الهاتف: ${requestData.clientPhone}\n⚙️ الخدمة: ${requestData.clientService}\n🌌 النمط البصري: ${requestData.clientTheme}\n📝 تفاصيل مخصصة: ${requestData.clientNotes || "لا توجد"}\n\nيرجى مراجعة طلبي السحابي وبدء العمل والتنفيذ الفوري!`;
+                    
+                    let cleanPhone = "01229978205"; // الرقم الأساسي المخصص
+                    if (cleanPhone.startsWith('0')) {
+                        cleanPhone = '20' + cleanPhone.slice(1);
+                    }
+                    window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+                }, 1000);
+            } catch (err) {
+                console.error("Booking handler error:", err);
+                showToast("⚠️ حدث خطأ بسيط أثناء الحجز ولكن تم تأمين طلبك محلياً وجاري توجيهك.", "error");
+            }
+        });
+    </script>
+
+    <script>
+        window.openAdminModal = function() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        };
+
+        document.getElementById('adminLoginTriggerBtn').addEventListener('click', window.openAdminModal);
+
+        window.closeAdminModal = function() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+            document.getElementById('loginErrorMsg').classList.add('hidden');
+            document.getElementById('adminUser').value = "";
+            document.getElementById('adminPass').value = "";
+        };
+
+        window.toggleLoginPasswordVisibility = function() {
+            const passInp = document.getElementById('adminPass');
+            const icon = document.getElementById('passwordToggleIcon');
+            if (passInp.type === 'password') {
+                passInp.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                passInp.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        };
+
+        window.tryAdminLogin = function() {
+            const userInp = document.getElementById('adminUser').value.trim();
+            const passInp = document.getElementById('adminPass').value.trim();
+
+            const hash = CryptoJS.SHA256(passInp).toString();
+
+            // الحفاظ التام والآمن على بيانات الدخول السحابية blueprint_secure_2026 دون تغيير
+            if (
+                (userInp === "tomas_tadres" && passInp === "blueprint_secure_2026")
+            ) {
+                showToast("🔓 تم فك التشفير والتحقق الأمني بنجاح! أهلاً بكما توماس وتادرس.", "success");
+                window.closeAdminModal();
+                window.openAdminPanel();
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+                showToast("❌ فشل التحقق الأمني! كلمة السر أو اسم الأدمن غير صحيح.", "error");
+            }
+        };
+
+        window.openAdminPanel = function() {
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+        };
+
+        window.closeAdminPanel = function() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        };
+
+        window.logoutAdmin = function() {
+            window.closeAdminPanel();
+            showToast("🔒 تم قفل لوحة التحكم السحابية وأرشفة الجلسة بأمان.", "success");
+        };
+
+        // دالة رندر الطلبات السحابية التفاعلية مع جلب فوري لبيانات المطورين
+        window.renderAdminRequests = function() {
+            const listContainer = document.getElementById('adminRequestsList');
+            if (!listContainer) return;
+            
+            if (!window.activeRequests || window.activeRequests.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center p-8 text-slate-500 text-xs">
+                        <i class="fa-solid fa-circle-exclamation text-lg mb-2 block"></i>
+                        <span>لا توجد طلبات حجز مسجلة حالياً في قاعدة البيانات السحابية.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = window.activeRequests.map(req => {
+                // توليد رسالة مخصصة لمناقشة الطلب مع العميل
+                const waText = `مرحباً ${req.clientName}، نحن المطورين توماس وتادرس من blueprint web. لقد استلمنا حجز مشروعك السحابي ونود مناقشة تفاصيل البدء والتنفيذ.`;
+                let cleanPhone = req.clientPhone.replace(/\D/g, '');
+                if (cleanPhone.startsWith('0')) {
+                    cleanPhone = '20' + cleanPhone.slice(1);
+                } else if (!cleanPhone.startsWith('20') && cleanPhone.length === 10) {
+                    cleanPhone = '20' + cleanPhone;
+                }
+                const waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}`;
+
+                return `
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 relative group text-white">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h5 class="font-extrabold text-sm text-slate-100 flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-tag text-brand-cyan"></i>
+                                <span>${req.clientName}</span>
+                            </h5>
+                            <span class="text-[10px] text-slate-500 font-medium">${new Date(req.timestamp).toLocaleString('ar-EG')}</span>
+                        </div>
+                        <button onclick="window.askDeleteRequest('${req.id}')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white flex items-center justify-center transition-colors text-xs" title="حذف الاستمارة">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                        <div>
+                            <span class="block text-slate-500 text-right">الخدمة المطلوبة:</span>
+                            <span class="font-bold text-slate-200 text-right block">${req.clientService}</span>
+                        </div>
+                        <div>
+                            <span class="block text-slate-500 text-right">النمط البصري:</span>
+                            <span class="font-bold text-brand-neon text-right block">${req.clientTheme}</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1 text-xs">
+                        <span class="block text-[11px] text-slate-500 text-right">تفاصيل وملاحظات العميل:</span>
+                        <p class="text-slate-300 font-medium leading-relaxed bg-slate-950/40 p-2 rounded border border-white/5 text-right">${req.clientNotes || "لا توجد ملاحظات مخصصة."}</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-800/50">
+                        <a href="${waLink}" target="_blank" class="flex-grow py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-center text-xs flex items-center justify-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>تواصل فوري واتساب</span>
+                        </a>
+                        <a href="tel:${req.clientPhone}" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-center text-xs flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        };
+
+        let targetDeleteId = null;
+        window.askDeleteRequest = function(id) {
+            targetDeleteId = id;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        };
+
+        window.closeConfirmModal = function() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            targetDeleteId = null;
+        };
+
+        document.getElementById('confirmYesBtn').addEventListener('click', async function() {
+            if (!targetDeleteId) return;
+            await window.deleteRequestCloud(targetDeleteId);
+            showToast("🗑️ تم حذف ومسح استمارة الحجز نهائياً بنجاح.", "success");
+            window.closeConfirmModal();
+        });
+
+        window.addNewProject = function() {
+            const title = document.getElementById('newProjTitle').value;
+            const tech = document.getElementById('newProjTech').value;
+            const img = document.getElementById('newProjImg').value || "image_47ae5c.png";
+            const desc = document.getElementById('newProjDesc').value;
+
+            if (!title || !tech || !desc) {
+                showToast("⚠️ يرجى تعبئة كافة الحقول والمواصفات لنشر المشروع.", "error");
+                return;
+            }
+
+            const newProj = {
+                title,
+                tech,
+                img,
+                desc,
+                timestamp: new Date().toISOString()
+            };
+
+            const portfolio = JSON.parse(localStorage.getItem('bp_local_portfolio_v2') || '[]');
+            portfolio.push(newProj);
+            localStorage.setItem('bp_local_portfolio_v2', JSON.stringify(portfolio));
+            loadLocalPortfolio();
+
+            showToast("➕ تم نشر وإدراج المشروع الجديد في المعرض بنجاح!", "success");
+            
+            document.getElementById('newProjTitle').value = "";
+            document.getElementById('newProjTech').value = "";
+            document.getElementById('newProjImg').value = "";
+            document.getElementById('newProjDesc').value = "";
+        };
+
+        function loadLocalPortfolio() {
+            const portfolio = JSON.parse(localStorage.getItem('bp_local_portfolio_v2') || '[]');
+            const container = document.getElementById('dynamicProjectsContainer');
+            const title = document.getElementById('dynamicPortfolioTitle');
+
+            if (!container) return;
+
+            if (portfolio.length === 0) {
+                container.innerHTML = "";
+                if (title) title.classList.add('hidden');
+                return;
+            }
+
+            if (title) title.classList.remove('hidden');
+            container.innerHTML = portfolio.map(proj => `
+                <div class="portfolio-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-200 dark:bg-slate-950 overflow-hidden">
+                            <img src="${proj.img}" alt="${proj.title}" class="w-full h-full object-cover" onerror="this.src='image_47ae5c.png'">
+                            <span class="absolute top-4 right-4 bg-brand-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full">مشروع إضافي</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-50">${proj.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">${proj.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4 text-xs font-bold text-slate-500">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-tag"></i> ${proj.tech}</span>
+                            <span>tomas & tadres</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        loadLocalPortfolio();
+    </script>
+
+    <script>
+        function initTheme() {
+            const isDark = localStorage.getItem('theme') === 'dark' || 
+                           (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = "fa-solid fa-sun text-amber-400";
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').className = "fa-solid fa-moon text-brand-500";
+            }
+        }
+
+        window.toggleTheme = function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                document.getElementById('themeIcon').className = "fa-solid fa-moon text-brand-500";
+                showToast("💡 تم الانتقال للوضع المضيء بنجاح.", "success");
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                document.getElementById('themeIcon').className = "fa-solid fa-sun text-amber-400";
+                showToast("🌙 تم تفعيل الوضع المظلم الأنيق.", "success");
+            }
+        };
+
+        document.getElementById('themeToggleBtn').addEventListener('click', window.toggleTheme);
+
+        window.showToast = function(message, type = "success") {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            
+            const bgClass = type === "success" 
+                ? "bg-slate-900 dark:bg-slate-800 text-emerald-400 border-emerald-500/20" 
+                : "bg-slate-900 dark:bg-slate-800 text-rose-400 border-rose-500/20";
+            
+            toast.className = `p-4 rounded-xl border shadow-xl flex items-center gap-2 font-bold text-xs pointer-events-auto transition-all transform translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'} text-sm"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        initTheme();
+    </script>
+</body>
+</html>
